@@ -2,11 +2,11 @@
 {
     internal class Program
     {
-        static void Main(string[] args)
+        static void Main()
         {
             Classifier classifier = new Classifier();
 
-            classifier.onTicketClassified += (_, __) => DisplayTicket(in _, in __);
+            classifier.OnTicketClassified += (_, __) => DisplayTicket(in _, in __);
             
             //Test 1
             Ticket? t = null;
@@ -63,40 +63,40 @@
             t = new Ticket(1, 1, message: "Ordinary", category: TicketCategory.General);
             classifier.Classify(t);
 
-            //Test 13 - whitespace message
+            //Test 13 
             t = new Ticket(1, 1, message: " \t\n ");
             classifier.Classify(t);
 
-            //Test 14 - invalid Id
+            //Test 14 
             t = new Ticket(1, 1, message: "Test") { Id = 0 };
             classifier.Classify(t);
 
-            //Test 15 - blank customer name
+            //Test 15 
             t = new Ticket(1, 1, message: "Test",
                 customer: new CustomerInfo("   ", SubscriptionType.Standard));
             classifier.Classify(t);
 
-            //Test 16 - invalid category
+            //Test 16
             t = new Ticket(1, 1, message: "Test",
                 category: (TicketCategory)999);
             classifier.Classify(t);
 
-            //Test 17 - invalid subscription
+            //Test 17
             t = new Ticket(1, 1, message: "Test",
                 customer: new CustomerInfo("Marat", (SubscriptionType)999));
             classifier.Classify(t);
 
-            //Test 18 - invalid category and security issue
+            //Test 18
             t = new Ticket(1, 1, message: "Test", isSecurityRelated: true,
                 category: (TicketCategory)999);
             classifier.Classify(t);
 
-            //Test 19 - invalid subscription and security issue
+            //Test 19 
             t = new Ticket(1, 1, message: "Test", isSecurityRelated: true,
                 customer: new CustomerInfo("Marat", (SubscriptionType)999));
             classifier.Classify(t);
 
-            //Test 20 - general query from free customer
+            //Test 20
             t = new Ticket(1, 1, message: "Test",
                 customer: new CustomerInfo("Marat", SubscriptionType.Free));
             classifier.Classify(t);
