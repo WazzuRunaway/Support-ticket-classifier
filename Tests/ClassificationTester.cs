@@ -16,12 +16,14 @@ namespace Tests
         {
             (Ticket?) null,
             new Ticket(message: null,          hoursWaiting: 12, affectedUsers: 2,   isSecurityRelated: true),
-            new Ticket(message: "",            hoursWaiting: 12, affectedUsers: 200, isSecurityRelated: false, category: TicketCategory.Technical),
-            new Ticket(message: "      ",      hoursWaiting: 30, affectedUsers: 2,   isSecurityRelated: false, category: TicketCategory.Billing),
-            new Ticket(message: "description", hoursWaiting: 12, affectedUsers: 2,   isSecurityRelated: false, customer: new CustomerInfo(null, SubscriptionType.Free)),
-            new Ticket(message: "description", hoursWaiting: 12, affectedUsers: 2,   isSecurityRelated: false, customer: new CustomerInfo("", SubscriptionType.Free)),
-            new Ticket(message: "description", hoursWaiting: 12, affectedUsers: 2,   isSecurityRelated: false, customer: new CustomerInfo("   ", SubscriptionType.Free)),
-            new Ticket(message: "description", hoursWaiting: 12, affectedUsers: 2,   isSecurityRelated: false, customer: new CustomerInfo("Test", (SubscriptionType)(-1))),
+            new Ticket(message: "",            hoursWaiting: 12, affectedUsers: 200, isSecurityRelated: true, category: TicketCategory.Technical),
+            new Ticket(message: "      ",      hoursWaiting: 30, affectedUsers: 2,   isSecurityRelated: true, category: TicketCategory.Billing),
+            new Ticket(message: "description", hoursWaiting: 12, affectedUsers: 2,   isSecurityRelated: true, category: (TicketCategory) 12331),
+            new Ticket(message: "description", hoursWaiting: 12, affectedUsers: 2,   isSecurityRelated: true, customer: new CustomerInfo(null, SubscriptionType.Free)),
+            new Ticket(message: "description", hoursWaiting: 12, affectedUsers: 2,   isSecurityRelated: true, customer: new CustomerInfo("", SubscriptionType.Free)),
+            new Ticket(message: "description", hoursWaiting: 12, affectedUsers: 2,   isSecurityRelated: true, customer: new CustomerInfo("   ", SubscriptionType.Free)),
+            new Ticket(message: "description", hoursWaiting: 12, affectedUsers: 2,   isSecurityRelated: true, customer: new CustomerInfo("Test", (SubscriptionType)(-1))),
+            new Ticket(message: "description", hoursWaiting: 12, affectedUsers: 2,   isSecurityRelated: true) { Id = 0 }
         };
 
         public static TheoryData<Ticket> ExceededWaitingTimeTickets() => new TheoryData<Ticket>()
